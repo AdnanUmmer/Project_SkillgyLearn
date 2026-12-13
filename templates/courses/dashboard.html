@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load skillgy %}
+{% block title %}Dashboard | Skillgy Learn{% endblock %}
+{% block content %}
+<section class="page-head" style="padding-bottom:2.5rem">
+  <div class="wrap">
+    <span class="eyebrow">Student dashboard</span>
+    <h1 class="page-title" style="font-size:clamp(2.6rem,7vw,5.5rem)">Hi, {{ user.first_name|default:user.display_name }}.</h1>
+  </div>
+</section>
+
+<div class="wrap dash">
+  <div class="dash-grid">
+    <div class="panel next-up">
+      {% if next_session %}
+        {% if next_session.is_live %}<span class="live-dot">Live now</span>{% else %}<span class="eyebrow">Next live class</span>{% endif %}
+        <div class="when">{{ next_session.starts_at|date:"D, j M" }} &middot; {{ next_session.starts_at|date:"g:i A" }}</div>
+        <div class="what">{{ next_session.course.title }}: {{ next_session.title }}</div>
+        {% if next_session.meet_link %}
+          <a class="btn btn-primary btn-lg" href="{% url 'courses:join' next_session.pk %}" target="_blank" rel="noopener">Join on Google Meet <span class="arrow">&rarr;</span></a>
+        {% else %}
+          <span class="pill">Meet link will appear here before class</span>
+        {% endif %}
+      {% else %}
+        <span class="eyebrow">Next live class</span>
+        <div class="when">Nothing scheduled</div>
+        <div class="what">{% if pending_count %}Your seat request is with our team. Classes show up here once it's confirmed.{% else %}Pick a course to get started.{% endif %}</div>
+        <a class="btn btn-primary" href="{% url 'courses:list' %}">Browse courses <span class="arrow">&rarr;</span></a>
+      {% endif %}
+    </div>
+    <div class="panel">
+      <h2>At a glance</h2>
+      <div class="stat-row">
+        <div class="stat"><b>{{ upcoming|length }}</b><span>Upcoming classes</span></div>
+        <div class="stat"><b>{{ enrolments|length }}</b><span>Courses</span></div>
+      </div>
+      {% if pending_count %}<p class="muted" style="margin:1.5rem 0 0;font-size:.9rem">{{ pending_count }} request{{ pending_count|pluralize }} awaiting confirmation. We'll call you on {{ user.phone|default:"your registered number" }}.</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="panel">
+      <h2>My courses</h2>
+      {% if enrolments %}
+      <div class="enrol-list">
+        {% for e in enrolments %}
+        <div class="enrol-item">
+          <div>
+            <h3><a href="{{ e.course.get_absolute_url }}">{{ e.course.title }}</a></h3>
+            <small>{{ e.course.duration_label }} &middot; requested {{ e.created_at|date:"j M Y" }}</small>
+          </div>
+          {% if e.is_confirmed %}<span class="pill pill-success">Confirmed</span>{% else %}<span class="pill pill-warn">Pending</span>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+        <div class="empty" style="padding:2.5rem 1.5rem">You haven't enrolled yet.<br><a class="accent-orange" href="{% url 'courses:list' %}">Find a course &rarr;</a></div>
+      {% endif %}
+    </div>
+    <div class="panel">
+      <h2>Upcoming schedule</h2>
+      {% if upcoming %}
+      <ul class="session-list">
+        {% for s in upcoming|slice:":8" %}
+        <li>
+          <div><b>{{ s.title }}</b><small>{{ s.course.title }} &middot; {{ s.starts_at|date:"D j M, g:i A" }}</small></div>
+          {% if s.meet_link %}<a class="btn btn-ghost btn-sm" href="{% url 'courses:join' s.pk %}" target="_blank" rel="noopener">Join</a>{% else %}<span class="pill">Soon</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+        <p class="muted" style="margin:0">Confirmed classes will be listed here with their Google Meet links.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

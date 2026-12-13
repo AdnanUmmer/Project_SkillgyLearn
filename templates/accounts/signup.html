@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sign up | Skillgy Learn{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-art">
+    <h2>Learn<br>live.<br>Level up.</h2>
+    <p>One account for every course. Request a seat, get confirmed, and your Google Meet links show up in your dashboard.</p>
+  </div>
+  <div class="auth-main">
+    <div class="auth-box">
+      <h1>Create your account</h1>
+      <p>Takes under a minute. No payment needed.</p>
+      <form method="post" class="form" novalidate>{% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+        <div class="form-row">
+          {% with field=form.first_name %}{% include "accounts/_field.html" %}{% endwith %}
+          {% with field=form.last_name %}{% include "accounts/_field.html" %}{% endwith %}
+        </div>
+        {% with field=form.email %}{% include "accounts/_field.html" %}{% endwith %}
+        {% with field=form.phone %}{% include "accounts/_field.html" %}{% endwith %}
+        <div class="form-row">
+          {% with field=form.job_title %}{% include "accounts/_field.html" %}{% endwith %}
+          {% with field=form.company %}{% include "accounts/_field.html" %}{% endwith %}
+        </div>
+        {% with field=form.password1 %}{% include "accounts/_field.html" %}{% endwith %}
+        {% with field=form.password2 %}{% include "accounts/_field.html" %}{% endwith %}
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Create account <span class="arrow">&rarr;</span></button>
+      </form>
+      <p class="form-alt">Already have an account? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

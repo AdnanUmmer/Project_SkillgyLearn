@@ -1,0 +1,14 @@
+{% load skillgy %}<a class="course-card {{ course.accent }}" href="{{ course.get_absolute_url }}" data-reveal>
+  <span class="cat">{{ course.category.name }}</span>
+  <h3>{{ course.title }}</h3>
+  <p class="tagline">{{ course.tagline }}</p>
+  <div class="meta">
+    <span class="pill {% if course.format == 'workshop' %}pill-orange{% else %}pill-purple{% endif %}">{{ course.get_format_display }}</span>
+    <span class="pill">{{ course.duration_label }}</span>
+    <span class="pill">{{ course.get_level_display }}</span>
+  </div>
+  <div class="foot">
+    <div class="price"><strong>{{ course.price_inr|inr }}</strong>{% if course.original_price_inr %}<s>{{ course.original_price_inr|inr }}</s>{% endif %}</div>
+    <span class="arrow-circle" aria-hidden="true">&rarr;</span>
+  </div>
+</a>

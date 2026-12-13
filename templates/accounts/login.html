@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Log in | Skillgy Learn{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-art">
+    <h2>Welcome<br><span style="color:var(--orange)">back.</span></h2>
+    <p>Your schedule and Google Meet links are waiting in your dashboard.</p>
+  </div>
+  <div class="auth-main">
+    <div class="auth-box">
+      <h1>Log in</h1>
+      <p>Use the email you signed up with.</p>
+      <form method="post" class="form" novalidate>{% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+        {% with field=form.username %}{% include "accounts/_field.html" %}{% endwith %}
+        {% with field=form.password %}{% include "accounts/_field.html" %}{% endwith %}
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Log in <span class="arrow">&rarr;</span></button>
+      </form>
+      <p class="form-alt">New to Skillgy? <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

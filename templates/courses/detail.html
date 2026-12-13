@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load skillgy %}
+{% block title %}{{ course.title }} | Skillgy Learn{% endblock %}
+{% block description %}{{ course.tagline }}{% endblock %}
+{% block content %}
+<section class="detail-hero {{ course.accent }}">
+  <div class="wrap" style="position:relative">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'courses:list' %}">Courses</a><span>/</span>
+      <a href="{% url 'courses:list' %}?category={{ course.category.slug }}">{{ course.category.name }}</a>
+    </nav>
+    <h1 class="detail-title" data-reveal>{{ course.title }}</h1>
+    <p class="detail-tagline" data-reveal>{{ course.tagline }}</p>
+    <div class="detail-pills" data-reveal>
+      <span class="pill {% if course.format == 'workshop' %}pill-orange{% else %}pill-purple{% endif %}">{{ course.get_format_display }}</span>
+      <span class="pill">{{ course.duration_label }}</span>
+      <span class="pill">{{ course.get_level_display }}</span>
+      <span class="pill">Live on Google Meet</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap detail-layout">
+  <article>
+    <div class="block" style="border-top:0;padding-top:0">
+      <div class="prose">{{ course.description|linebreaks }}</div>
+    </div>
+
+    {% if course.outcome_list %}
+    <div class="block">
+      <h2>What you'll be able to do</h2>
+      <ul class="ticks">{% for o in course.outcome_list %}<li>{{ o }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    {% if course.audience_list %}
+    <div class="block">
+      <h2>Who it's for</h2>
+      <ul class="ticks">{% for a in course.audience_list %}<li>{{ a }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    <div class="block">
+      <h2>Live schedule</h2>
+      {% if sessions %}
+      <ul class="schedule">
+        {% for s in sessions %}
+        <li class="{% if s.is_past %}is-past{% endif %}">
+          <div class="date"><b>{{ s.starts_at|date:"j" }}</b><small>{{ s.starts_at|date:"M" }} &middot; {{ s.starts_at|date:"D" }}</small></div>
+          <div class="info">
+            <b>{{ s.title }}</b>
+            <small>{{ s.starts_at|date:"g:i A" }} &ndash; {{ s.ends_at|date:"g:i A" }} IST</small>
+          </div>
+          <div>
+            {% if s.is_past %}<span class="pill">Done</span>
+            {% elif can_join %}
+              {% if s.meet_link %}<a class="btn btn-sm {% if s.is_live %}btn-primary{% else %}btn-ghost{% endif %}" href="{% url 'courses:join' s.pk %}" target="_blank" rel="noopener">{% if s.is_live %}Join now{% else %}Meet link{% endif %}</a>
+              {% else %}<span class="pill">Link coming soon</span>{% endif %}
+            {% else %}<span class="pill">Live</span>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+        <p class="muted">The next batch schedule is being finalised. Request a seat and we'll share dates when you're confirmed.</p>
+      {% endif %}
+    </div>
+
+    <div class="block">
+      <h2>Your instructor</h2>
+      <div class="instructor">
+        <div class="avatar" aria-hidden="true">{{ course.instructor_name|slice:":1" }}</div>
+        <div><b>{{ course.instructor_name }}</b>{% if course.instructor_bio %}<p class="muted" style="margin:.2rem 0 0">{{ course.instructor_bio }}</p>{% endif %}</div>
+      </div>
+    </div>
+  </article>
+
+  <aside>
+    <div class="enrol-card">
+      <div class="price"><strong>{{ course.price_inr|inr }}</strong>{% if course.original_price_inr %}<s>{{ course.original_price_inr|inr }}</s>{% endif %}</div>
+      {% if course.original_price_inr and course.original_price_inr > course.price_inr %}<div class="save">Early-batch price</div>{% endif %}
+      <ul>
+        <li><span>Format</span><span>{{ course.get_format_display }}</span></li>
+        <li><span>Duration</span><span>{{ course.duration_label }}</span></li>
+        {% with nxt=course.next_session %}{% if nxt %}<li><span>Starts</span><span>{{ nxt.starts_at|date:"D, j M" }}</span></li>{% endif %}{% endwith %}
+        <li><span>Where</span><span>Google Meet</span></li>
+        {% if seats_left is not None %}<li><span>Seats left</span><span>{{ seats_left }}</span></li>{% endif %}
+      </ul>
+
+      {% if enrolment and enrolment.status == 'confirmed' %}
+        <div class="status-box confirmed"><b>You're in.</b> Meet links are in your schedule and dashboard.</div>
+        <a class="btn btn-primary btn-block" href="{% url 'courses:dashboard' %}">Go to dashboard</a>
+      {% elif enrolment and enrolment.status == 'pending' %}
+        <div class="status-box pending"><b>Request received.</b> We'll call you to confirm your seat, usually within one working day.</div>
+        <a class="btn btn-ghost btn-block" href="{% url 'courses:dashboard' %}">View dashboard</a>
+      {% elif seats_left == 0 %}
+        <button class="btn btn-ghost btn-block" disabled>Batch full</button>
+      {% elif user.is_authenticated %}
+        <form method="post" action="{% url 'courses:enrol' course.slug %}">{% csrf_token %}
+          <div class="field">
+            <label for="enrol-msg">Anything we should know? <span class="muted">(optional)</span></label>
+            <textarea id="enrol-msg" name="message" maxlength="1000" placeholder="Preferred batch, company invoice, questions…"></textarea>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Request my seat <span class="arrow">&rarr;</span></button>
+        </form>
+      {% else %}
+        <a class="btn btn-primary btn-block btn-lg" href="{% url 'accounts:signup' %}?next={{ request.path|urlencode }}">Sign up to enrol <span class="arrow">&rarr;</span></a>
+        <p class="form-alt" style="margin-top:1rem">Have an account? <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in</a></p>
+      {% endif %}
+      <p class="fine">No payment online. Our team confirms your seat and shares payment details by phone.</p>
+    </div>
+  </aside>
+</div>
+
+{% if related %}
+<section class="wrap" style="padding-bottom:6rem">
+  <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.2rem);margin-bottom:2rem">More in {{ course.category.name }}</h2>
+  <div class="course-grid">{% for course in related %}{% include "courses/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

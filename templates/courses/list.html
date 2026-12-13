@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Courses | Skillgy Learn{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Catalogue</span>
+    <h1 class="page-title">All <span class="grad-text">courses</span></h1>
+    <p class="page-lede">Live programs and workshops for working professionals. Every class runs on Google Meet in IST.</p>
+    <nav class="chips" aria-label="Filter by category" style="margin-top:2rem">
+      <a class="chip {% if not active_category %}is-active{% endif %}" href="{% url 'courses:list' %}" {% if not active_category %}aria-current="true"{% endif %}>All</a>
+      {% for cat in categories %}
+        <a class="chip {% if active_category == cat.slug %}is-active{% endif %}" href="?category={{ cat.slug }}" {% if active_category == cat.slug %}aria-current="true"{% endif %}>{{ cat.name }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+<section class="wrap" style="padding-bottom:6rem">
+  <div class="course-grid">
+    {% for course in courses %}{% include "courses/_card.html" %}
+    {% empty %}<div class="empty" style="grid-column:1/-1">No courses in this category yet. <a href="{% url 'courses:list' %}" class="accent-orange">See all courses</a>.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
