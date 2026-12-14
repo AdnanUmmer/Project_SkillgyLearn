@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy | Skillgy Learn{% endblock %}
+{% block content %}
+<section class="page-head" style="padding-bottom:1rem">
+  <div class="wrap">
+    <span class="eyebrow">Legal</span>
+    <h1 class="page-title" style="font-size:clamp(2.4rem,6vw,4.5rem)">Privacy Policy</h1>
+    <p class="page-lede">Last updated {% now "j F Y" %}. Plain English: what we collect, why, and what you can ask us to do with it.</p>
+  </div>
+</section>
+<article class="wrap legal">
+  <h2>Who we are</h2>
+  <p>Skillgy Learn ("we", "us") runs live, instructor-led courses for professionals in India. For any question about your data, or to use the rights below, email {% if CONTACT_EMAIL %}<a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>{% else %}us{% endif %}.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><b>Account details you give us:</b> name, email, mobile number, and optionally your job title and company.</li>
+    <li><b>Course activity:</b> which courses you request, your enrolment status, and any note you add when requesting a seat.</li>
+    <li><b>Technical data:</b> a login cookie that keeps you signed in, a security cookie that protects forms, and standard server logs (IP address, browser, time of request) used to keep the site secure.</li>
+  </ul>
+  <p>We don't use advertising or analytics trackers on this site.</p>
+
+  <h2>Why we use it</h2>
+  <ul>
+    <li>To create and secure your account.</li>
+    <li>To call or message you to confirm your seat and arrange payment.</li>
+    <li>To give confirmed students their live-class links and schedule.</li>
+    <li>To send service emails, such as password resets.</li>
+  </ul>
+  <p>We process this data with your consent, which you give when you create an account. You can withdraw it at any time by asking us to delete your account.</p>
+
+  <h2>Who we share it with</h2>
+  <p>We don't sell your data. We share it only with the service providers we need to run the site (our hosting and database provider and our email provider) and with your instructor, who sees your name for the classes you're confirmed on. Live classes run on Google Meet, which is governed by Google's own privacy policy. We'll disclose data if the law requires it.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep your account while it's active. If you ask us to delete it, we erase your personal data, except anything we must keep by law (for example, payment records for tax purposes).</p>
+
+  <h2>Your rights</h2>
+  <p>Under India's Digital Personal Data Protection Act, 2023, you can ask us to see the data we hold about you, correct or update it, or erase it, and you can raise a grievance with us. Email {% if CONTACT_EMAIL %}<a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>{% else %}us{% endif %} and we'll respond promptly. If you're not satisfied with our response, you can complain to the Data Protection Board of India.</p>
+
+  <h2>Security</h2>
+  <p>The site uses HTTPS everywhere, passwords are stored only as secure hashes, and class links are shown only to confirmed students.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy, we'll update the date at the top. For significant changes we'll tell you by email.</p>
+</article>
+{% endblock %}

@@ -46,15 +46,31 @@ static/      css/main.css, js/main.js (Lenis + GSAP), js/hero3d.js (Three.js), s
 
 Front-end libraries are vendored in `static/vendor` (three 0.187, gsap 3.15, lenis 1.3), so there are no CDN calls. Reduced-motion users get no smooth scroll, no scroll animation and a static 3D frame; browsers without WebGL simply don't show the orb.
 
-## Placeholders to replace before launch
+## Placeholders to replace
 
 - `static/img/logo.svg` and `static/img/favicon.svg` are **placeholder** marks. Drop the official Skillgy logo in with the same filenames.
-- All sample courses list "Sample Instructor" and placeholder bios, prices and schedules. Edit or delete them in admin.
+- Sample courses list "Sample Instructor" with placeholder bios, prices and schedules. Edit, unpublish or delete them in admin.
+- `templates/core/privacy.html` and `terms.html` are plain-English drafts. Have a lawyer review them.
 
-## Before going live (not done yet, on purpose)
+## Deploying to Render
 
-- Set the variables in `.env.example`; `DEBUG=false` turns on HTTPS-only cookies, HSTS and SSL redirect.
-- Swap SQLite for Postgres, serve static files (e.g. WhiteNoise or a CDN), run `collectstatic`.
-- Add password reset (needs an email provider) and email notifications on confirmation.
-- Rate-limit login/sign-up.
-- Privacy policy and terms (you're collecting phone numbers: DPDP Act 2023 applies).
+Everything is in `render.yaml` (a Render "Blueprint"): one web service and one Postgres database, both in Singapore.
+Paid plans on purpose: Render's free Postgres is deleted 30 days after creation and free web services can't send email.
+
+1. Create an account at render.com and connect GitHub (allow access to this repo).
+2. Dashboard → **New → Blueprint** → pick this repo and branch → Render reads `render.yaml`.
+3. Fill in the prompted values:
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD` (10+ chars): your admin login, created on first deploy.
+   - `CONTACT_EMAIL`: public address shown on the privacy policy and terms.
+   - `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL`: SMTP for password-reset emails. Leave blank to skip for now (reset emails then only appear in Render's logs).
+4. Click **Apply**. The first deploy migrates the database, creates the admin and loads the sample courses (only into an empty database).
+5. Open the `https://skillgy-learn.onrender.com` (or similar) URL Render shows. Admin is at `/admin`.
+
+Every push to the branch redeploys automatically. `predeploy.sh` runs migrations first; it never overwrites course edits or the admin password.
+
+**Custom domain:** Render service → Settings → Custom Domains → add e.g. `learn.skillgy.com`, create the DNS record Render shows, then add the domain to `DJANGO_ALLOWED_HOSTS` and `https://learn.skillgy.com` to `DJANGO_CSRF_TRUSTED_ORIGINS` in the service's Environment.
+
+## Still to do
+
+- Email notification to students when their enrolment is confirmed.
+- Online payments, when you want them.

@@ -13,9 +13,11 @@
       <p>Use the email you signed up with.</p>
       <form method="post" class="form" novalidate>{% csrf_token %}
         <input type="hidden" name="next" value="{{ next }}">
+        {% if limit_error %}<div class="form-errors">{{ limit_error }}</div>{% endif %}
         {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors|join:" " }}</div>{% endif %}
         {% with field=form.username %}{% include "accounts/_field.html" %}{% endwith %}
         {% with field=form.password %}{% include "accounts/_field.html" %}{% endwith %}
+        <p style="margin:-.4rem 0 0;text-align:right;font-size:.88rem"><a class="accent-orange" href="{% url 'accounts:password_reset' %}">Forgot password?</a></p>
         <button class="btn btn-primary btn-lg btn-block" type="submit">Log in <span class="arrow">&rarr;</span></button>
       </form>
       <p class="form-alt">New to Skillgy? <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>

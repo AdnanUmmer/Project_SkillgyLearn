@@ -1,7 +1,8 @@
-"""Load sample categories, courses and sessions for local development.
+"""Load sample categories, courses and sessions.
 
-Idempotent: re-running updates the sample courses in place (matched by slug)
-and only adds sessions to courses that have none.
+Does nothing if any course already exists, so it is safe to run on every
+deploy: it fills an empty site once and never overwrites admin edits.
+Use --force to (re)load the samples anyway, updating them in place by slug.
 """
 
 from datetime import datetime, time, timedelta
@@ -218,8 +219,14 @@ def _schedule(cfg):
 class Command(BaseCommand):
     help = "Load sample Skillgy courses and live sessions (safe to re-run)."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--force", action="store_true", help="Load samples even if courses exist.")
+
     @transaction.atomic
     def handle(self, *args, **options):
+        if Course.objects.exists() and not options["force"]:
+            self.stdout.write("Courses already exist; skipping sample data (use --force to reload).")
+            return
         cats = {}
         for name, slug, order in CATEGORIES:
             cats[slug], _ = Category.objects.update_or_create(slug=slug, defaults={"name": name, "order": order})

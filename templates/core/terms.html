@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Terms | Skillgy Learn{% endblock %}
+{% block content %}
+<section class="page-head" style="padding-bottom:1rem">
+  <div class="wrap">
+    <span class="eyebrow">Legal</span>
+    <h1 class="page-title" style="font-size:clamp(2.4rem,6vw,4.5rem)">Terms of use</h1>
+    <p class="page-lede">Last updated {% now "j F Y" %}.</p>
+  </div>
+</section>
+<article class="wrap legal">
+  <h2>Enrolment</h2>
+  <p>Requesting a seat doesn't guarantee one. A seat is yours once our team confirms it, which normally follows a call and payment arranged directly with us. Seats are limited and confirmed in order.</p>
+
+  <h2>Prices and payment</h2>
+  <p>Prices are in Indian rupees and include GST unless stated otherwise. We don't take payments on this website. Payment terms, and any refund or batch-transfer options, are agreed with you when we confirm your seat.</p>
+
+  <h2>Live classes</h2>
+  <ul>
+    <li>Classes run live on Google Meet at the times shown, in Indian Standard Time.</li>
+    <li>Class links are for you alone. Please don't share them. We may remove anyone who joins without a confirmed seat.</li>
+    <li>If we have to reschedule a session, we'll tell you in advance and update your dashboard.</li>
+    <li>Be respectful to instructors and other learners. We may remove anyone who disrupts a class.</li>
+  </ul>
+
+  <h2>Course materials</h2>
+  <p>Materials shared in class are for your own learning. Please don't resell, republish or record sessions without our written permission.</p>
+
+  <h2>Your account</h2>
+  <p>Keep your password private. You're responsible for activity on your account. You can ask us to delete it at any time.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about these terms: {% if CONTACT_EMAIL %}<a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>{% else %}contact us{% endif %}.</p>
+</article>
+{% endblock %}

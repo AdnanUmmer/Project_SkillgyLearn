@@ -366,3 +366,10 @@ input:focus, textarea:focus { outline: none; border-color: var(--purple); backgr
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Legal pages ---------- */
+.legal { max-width: 760px; padding-bottom: 6rem; }
+.legal h2 { font-size: 1.5rem; margin: 2.5rem 0 .8rem; letter-spacing: -0.02em; }
+.legal p, .legal li { color: #d9d2e6; }
+.legal ul { padding-left: 1.2rem; display: grid; gap: .4rem; margin: 0 0 1em; }
+.legal a { color: var(--orange); }

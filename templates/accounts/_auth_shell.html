@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-art">
+    <h2>{% block art_title %}Learn<br>live.<br>Level up.{% endblock %}</h2>
+    <p>{% block art_text %}Your schedule and Google Meet links live in your dashboard.{% endblock %}</p>
+  </div>
+  <div class="auth-main"><div class="auth-box">{% block box %}{% endblock %}</div></div>
+</div>
+{% endblock %}

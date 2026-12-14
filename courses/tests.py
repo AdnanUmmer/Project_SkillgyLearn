@@ -125,6 +125,10 @@ class EnrolmentTests(Base):
 
 
 class AuthTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+
     def test_signup_logs_in_and_normalises(self):
         r = self.client.post(reverse("accounts:signup"), {
             "first_name": "Priya", "email": "Priya@Example.com", "phone": "+91 98765 43210",
@@ -162,7 +166,11 @@ class AuthTests(TestCase):
 class SmokeTests(TestCase):
     def test_seed_and_pages_render(self):
         call_command("seed_courses", stdout=open("/dev/null", "w"))
-        call_command("seed_courses", stdout=open("/dev/null", "w"))  # idempotent
+        Course.objects.filter(slug="ai-mastery").update(price_inr=1)
+        call_command("seed_courses", stdout=open("/dev/null", "w"))  # no-op: must not overwrite edits
+        self.assertEqual(Course.objects.get(slug="ai-mastery").price_inr, 1)
+        call_command("seed_courses", "--force", stdout=open("/dev/null", "w"))
+        self.assertEqual(Course.objects.get(slug="ai-mastery").price_inr, 24999)
         self.assertEqual(Course.objects.count(), 7)
         for url in [reverse("core:home"), reverse("courses:list"), reverse("accounts:signup"), reverse("accounts:login"),
                     reverse("courses:detail", args=["ai-mastery"])]:
