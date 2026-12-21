@@ -62,7 +62,7 @@
         {% endfor %}
       </ul>
       {% else %}
-        <p class="muted">The next batch schedule is being finalised. Request a seat and we'll share dates when you're confirmed.</p>
+        <p class="muted">The next batch schedule is being finalised. Enquire now and we'll share the dates.</p>
       {% endif %}
     </div>
 
@@ -77,8 +77,9 @@
 
   <aside>
     <div class="enrol-card">
-      <div class="price"><strong>{{ course.price_inr|inr }}</strong>{% if course.original_price_inr %}<s>{{ course.original_price_inr|inr }}</s>{% endif %}</div>
-      {% if course.original_price_inr and course.original_price_inr > course.price_inr %}<div class="save">Early-batch price</div>{% endif %}
+      <p class="enquire-lead">Fees, batches and corporate options shared on enquiry.</p>
+      {% enquiry_mailto course as enquire_href %}
+      {% if enquire_href %}<a class="btn btn-primary btn-block btn-lg" href="{{ enquire_href }}">Enquire now <span class="arrow">&rarr;</span></a>{% endif %}
       <ul>
         <li><span>Format</span><span>{{ course.get_format_display }}</span></li>
         <li><span>Duration</span><span>{{ course.duration_label }}</span></li>
@@ -93,21 +94,8 @@
       {% elif enrolment and enrolment.status == 'pending' %}
         <div class="status-box pending"><b>Request received.</b> We'll call you to confirm your seat, usually within one working day.</div>
         <a class="btn btn-ghost btn-block" href="{% url 'courses:dashboard' %}">View dashboard</a>
-      {% elif seats_left == 0 %}
-        <button class="btn btn-ghost btn-block" disabled>Batch full</button>
-      {% elif user.is_authenticated %}
-        <form method="post" action="{% url 'courses:enrol' course.slug %}">{% csrf_token %}
-          <div class="field">
-            <label for="enrol-msg">Anything we should know? <span class="muted">(optional)</span></label>
-            <textarea id="enrol-msg" name="message" maxlength="1000" placeholder="Preferred batch, company invoice, questions…"></textarea>
-          </div>
-          <button class="btn btn-primary btn-block btn-lg" type="submit">Request my seat <span class="arrow">&rarr;</span></button>
-        </form>
-      {% else %}
-        <a class="btn btn-primary btn-block btn-lg" href="{% url 'accounts:signup' %}?next={{ request.path|urlencode }}">Sign up to enrol <span class="arrow">&rarr;</span></a>
-        <p class="form-alt" style="margin-top:1rem">Have an account? <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in</a></p>
       {% endif %}
-      <p class="fine">No payment online. Our team confirms your seat and shares payment details by phone.</p>
+      <p class="fine">Email us and our team will reply with fees and the next batch dates.</p>
     </div>
   </aside>
 </div>

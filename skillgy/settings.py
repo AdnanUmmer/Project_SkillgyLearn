@@ -168,4 +168,4 @@ if not DEBUG:
     X_FRAME_OPTIONS = "DENY"
 
 # Public contact address shown on the privacy policy, terms and footer.
-CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
+CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "hello@mail.skillgy.com")

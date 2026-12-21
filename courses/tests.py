@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -53,6 +53,40 @@ class CatalogueTests(Base):
         self.dm.save()
         self.assertEqual(self.client.get(self.dm.get_absolute_url()).status_code, 404)
         self.assertNotContains(self.client.get(reverse("courses:list")), "DM</h3>")
+
+
+class EnquireInsteadOfPriceTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.course.is_featured = True
+        self.course.save()
+
+    @override_settings(CONTACT_EMAIL="hello@example.com")
+    def test_no_prices_on_any_page(self):
+        for url in [reverse("core:home"), reverse("courses:list"), self.course.get_absolute_url()]:
+            r = self.client.get(url)
+            self.assertNotContains(r, "₹", msg_prefix=url)
+            self.assertNotContains(r, "24,999", msg_prefix=url)
+            self.assertContains(r, "Enquire now", msg_prefix=url)
+
+    @override_settings(CONTACT_EMAIL="hello@example.com")
+    def test_detail_enquire_button_emails_with_course_name(self):
+        r = self.client.get(self.course.get_absolute_url())
+        self.assertContains(r, 'href="mailto:hello@example.com?subject=Enquiry%3A%20AI%20Mastery&amp;body=')
+
+    @override_settings(CONTACT_EMAIL="hello@example.com")
+    def test_no_purchase_buttons(self):
+        anon = self.client.get(self.course.get_absolute_url())
+        self.client.force_login(self.user)
+        logged_in = self.client.get(self.course.get_absolute_url())
+        for r in (anon, logged_in):
+            for text in ("Request my seat", "Sign up to enrol", "Batch full", "payment"):
+                self.assertNotContains(r, text)
+            self.assertContains(r, "Enquire now")
+
+    @override_settings(CONTACT_EMAIL="")
+    def test_no_mailto_without_contact_email(self):
+        self.assertNotContains(self.client.get(self.course.get_absolute_url()), "mailto:")
 
 
 class MeetLinkVisibilityTests(Base):

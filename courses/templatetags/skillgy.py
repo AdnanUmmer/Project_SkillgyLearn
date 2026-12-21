@@ -1,6 +1,23 @@
+from urllib.parse import quote
+
 from django import template
+from django.conf import settings
 
 register = template.Library()
+
+
+@register.simple_tag
+def enquiry_mailto(course):
+    """mailto: link to CONTACT_EMAIL with the course name pre-filled, or "" if no email is set."""
+    if not settings.CONTACT_EMAIL:
+        return ""
+    subject = f"Enquiry: {course.title}"
+    body = (
+        "Hi Skillgy team,\n\n"
+        f"I'd like to know more about {course.title} (fees and next batch).\n\n"
+        "Name:\nPhone:\n"
+    )
+    return f"mailto:{settings.CONTACT_EMAIL}?subject={quote(subject)}&body={quote(body)}"
 
 
 @register.filter
