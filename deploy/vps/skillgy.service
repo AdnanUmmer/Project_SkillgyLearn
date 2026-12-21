@@ -1,0 +1,26 @@
+# systemd unit: runs the Django app with gunicorn on a local socket.
+[Unit]
+Description=Skillgy Learn (gunicorn)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=skillgy
+Group=skillgy
+WorkingDirectory=/srv/skillgy/app
+EnvironmentFile=/etc/skillgy/skillgy.env
+RuntimeDirectory=skillgy
+ExecStart=/srv/skillgy/venv/bin/gunicorn skillgy.wsgi:application \
+    --bind unix:/run/skillgy/gunicorn.sock --umask 007 \
+    --workers 3 --timeout 60 --access-logfile -
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

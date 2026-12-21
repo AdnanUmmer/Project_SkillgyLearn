@@ -70,6 +70,24 @@ Every push to the branch redeploys automatically. `predeploy.sh` runs migrations
 
 **Custom domain:** Render service → Settings → Custom Domains → add e.g. `learn.skillgy.com`, create the DNS record Render shows, then add the domain to `DJANGO_ALLOWED_HOSTS` and `https://learn.skillgy.com` to `DJANGO_CSRF_TRUSTED_ORIGINS` in the service's Environment.
 
+## Deploying to a Hostinger VPS (Ubuntu 24.04)
+
+Files are in `deploy/vps/`: nginx in front, gunicorn as a systemd service, PostgreSQL on the same server, HTTPS from Let's Encrypt.
+
+1. In hPanel, make sure the VPS runs plain **Ubuntu 24.04**. Point the domain's **A record** at the VPS IP.
+2. SSH in as root and run:
+   ```bash
+   # the repo is private, so copy install.sh over first (e.g. scp) or paste it into nano
+   bash install.sh learn.example.com git@github.com:AdnanUmmer/Project_SkillgyLearn.git
+   ```
+   The first run prints a deploy key: add it in GitHub → repo → Settings → Deploy keys (read-only), then run the same command again.
+3. `certbot --nginx -d learn.example.com --redirect -m you@example.com --agree-tos -n`
+4. `skillgy-manage createsuperuser`, then open `https://learn.example.com/admin/`.
+5. Settings live in `/etc/skillgy/skillgy.env` (secret key and database password are generated). Add SMTP details there for password-reset emails, then `systemctl restart skillgy`.
+
+Release new code: `bash /srv/skillgy/app/deploy/vps/deploy.sh`. Logs: `journalctl -u skillgy -f`.
+Back up the database regularly: `sudo -u postgres pg_dump skillgy > backup.sql`.
+
 ## Still to do
 
 - Email notification to students when their enrolment is confirmed.
