@@ -48,7 +48,7 @@ Front-end libraries are vendored in `static/vendor` (three 0.187, gsap 3.15, len
 
 ## Placeholders to replace
 
-- `static/img/logo.svg` and `static/img/favicon.svg` are **placeholder** marks. Drop the official Skillgy logo in with the same filenames.
+- Logo files in `static/img/` come from the official Skillgy logo: `skillgy-logo.png` (original colours), `skillgy-logo-dark.png` and `skillgy-wordmark-dark.png` (white text for the dark site), `favicon.png` and `apple-touch-icon.png` (the S mark).
 - Sample courses list "Sample Instructor" with placeholder bios, prices and schedules. Edit, unpublish or delete them in admin.
 - `templates/core/privacy.html` and `terms.html` are plain-English drafts. Have a lawyer review them.
 

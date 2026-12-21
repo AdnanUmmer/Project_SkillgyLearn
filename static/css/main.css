@@ -91,7 +91,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.05; letter-spacing: -0.03em; font-wei
 .site-header.is-scrolled { background: rgba(10, 7, 18, .72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--line); }
 .site-header.is-hidden { transform: translateY(-100%); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 1rem; }
-.nav-logo img { height: 34px; width: auto; }
+.nav-logo img { display: block; height: 24px; width: auto; }
+.footer-logo { display: block; height: 120px; width: auto; }
 .nav-links { display: flex; align-items: center; gap: .35rem; list-style: none; margin: 0; padding: 0; }
 .nav-links a:not(.btn) { padding: .55rem .95rem; border-radius: 999px; font-weight: 500; font-size: .93rem; color: var(--muted); transition: color .2s, background .2s; }
 .nav-links a:not(.btn):hover, .nav-links a[aria-current="page"] { color: var(--text); background: rgba(255, 255, 255, .06); }
@@ -358,7 +359,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--purple); backgr
 .footer-grid h4 { color: var(--text); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .footer-grid a:hover { color: var(--text); }
-.footer-word { font-size: clamp(4rem, 19vw, 17rem); font-weight: 800; letter-spacing: -0.07em; line-height: .8; text-transform: lowercase; margin: 4rem 0 2rem; background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+.footer-word { font-size: clamp(4rem, 19vw, 17rem); font-weight: 800; letter-spacing: -0.02em; line-height: .8; margin: 4rem 0 2rem; background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
 .footer-base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .82rem; }
 @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
 

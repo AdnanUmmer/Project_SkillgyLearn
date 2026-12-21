@@ -6,7 +6,8 @@
   <title>{% block title %}Skillgy Learn: live upskilling for working professionals{% endblock %}</title>
   <meta name="description" content="{% block description %}Live, instructor-led courses in AI, digital marketing and data for working professionals in India. Classes on Google Meet.{% endblock %}">
   <meta name="theme-color" content="#0a0712">
-  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <link rel="preload" href="{% static 'fonts/poppins-latin-800-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'fonts/poppins-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'vendor/lenis/lenis.css' %}">
@@ -20,7 +21,7 @@
   <header class="site-header" data-header>
     <nav class="wrap nav" aria-label="Main">
       <a class="nav-logo" href="{% url 'core:home' %}" aria-label="Skillgy Learn home">
-        <img src="{% static 'img/logo.svg' %}" alt="Skillgy" width="153" height="34">
+        <img src="{% static 'img/skillgy-wordmark-dark.png' %}" alt="Skillgy" width="135" height="24">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
         <span></span><span></span><span class="sr-only">Menu</span>
@@ -63,7 +64,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <img src="{% static 'img/logo.svg' %}" alt="Skillgy" width="153" height="34">
+          <img class="footer-logo" src="{% static 'img/skillgy-logo-dark.png' %}" alt="Skillgy: Learn. Innovate. Lead." width="188" height="120" loading="lazy">
           <p style="margin-top:1rem;max-width:36ch">Live, instructor-led upskilling for working professionals. Small batches, real projects, classes on Google Meet.</p>
         </div>
         <div>
@@ -86,7 +87,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-word" aria-hidden="true">skillgy</div>
+      <div class="footer-word" aria-hidden="true">SKILLGY</div>
       <div class="footer-base">
         <span>&copy; {% now "Y" %} Skillgy Learn. All prices in INR, inclusive of GST. &middot; <a href="{% url 'core:privacy' %}">Privacy</a> &middot; <a href="{% url 'core:terms' %}">Terms</a></span>
         <span>Made in India</span>
